@@ -94,7 +94,7 @@ final class SettingsPage {
 	 */
 	public function sections() {
 		return array(
-			'wpct_head'     => array(
+			'wpct_head'      => array(
 				'title'       => __( 'Head and headers', 'wp-cleanup-toolkit' ),
 				'description' => __( 'Markup and response headers WordPress adds to every page. Removing them does not change what visitors see.', 'wp-cleanup-toolkit' ),
 				'fields'      => array(
@@ -135,7 +135,7 @@ final class SettingsPage {
 					),
 				),
 			),
-			'wpct_assets'   => array(
+			'wpct_assets'    => array(
 				'title'       => __( 'Scripts and styles', 'wp-cleanup-toolkit' ),
 				'description' => __( 'Front end only. Check a few pages after changing these.', 'wp-cleanup-toolkit' ),
 				'fields'      => array(
