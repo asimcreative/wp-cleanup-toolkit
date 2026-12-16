@@ -43,6 +43,31 @@ final class HeartbeatTest extends TestCase {
 		$this->assertFalse( Heartbeat::should_disable( 'editor_only', true, 'admin.php', array( 'admin.php' ) ) );
 	}
 
+	public function test_handles_to_dequeue_includes_direct_and_indirect_dependents() {
+		$deps  = array(
+			'jquery'        => array( 'jquery-core', 'jquery-migrate' ),
+			'heartbeat'     => array( 'jquery', 'wp-hooks' ),
+			'autosave'      => array( 'heartbeat' ),
+			'wp-auth-check' => array( 'heartbeat' ),
+			'my-plugin'     => array( 'autosave' ),
+			'unrelated'     => array( 'jquery' ),
+		);
+		$queue = array( 'unrelated', 'my-plugin', 'wp-auth-check', 'heartbeat' );
+
+		$this->assertSame(
+			array( 'my-plugin', 'wp-auth-check', 'heartbeat' ),
+			Heartbeat::handles_to_dequeue( $deps, $queue )
+		);
+	}
+
+	public function test_handles_to_dequeue_always_includes_target_and_survives_cycles() {
+		$deps = array(
+			'a' => array( 'b' ),
+			'b' => array( 'a' ),
+		);
+		$this->assertSame( array( 'heartbeat' ), Heartbeat::handles_to_dequeue( $deps, array( 'a', 'missing' ) ) );
+	}
+
 	public function test_apply_interval() {
 		$this->assertSame( array( 'interval' => 60 ), Heartbeat::apply_interval( array(), 60 ) );
 		$this->assertSame( array( 'foo' => 1 ), Heartbeat::apply_interval( array( 'foo' => 1 ), 0 ) );

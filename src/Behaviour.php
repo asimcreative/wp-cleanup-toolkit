@@ -40,6 +40,8 @@ final class Behaviour {
 		if ( 'default' !== $this->settings['heartbeat_location'] ) {
 			add_action( 'wp_enqueue_scripts', array( $this, 'maybe_disable_heartbeat' ), 100 );
 			add_action( 'admin_enqueue_scripts', array( $this, 'maybe_disable_heartbeat' ), 100 );
+			add_action( 'wp_print_footer_scripts', array( $this, 'maybe_disable_heartbeat' ), 1 );
+			add_action( 'admin_print_footer_scripts', array( $this, 'maybe_disable_heartbeat' ), 1 );
 		}
 
 		if ( $this->settings['heartbeat_interval'] > 0 ) {
@@ -56,10 +58,12 @@ final class Behaviour {
 	}
 
 	/**
-	 * Deregister the heartbeat script where it is not wanted.
+	 * Dequeue the heartbeat script where it is not wanted.
 	 *
-	 * Scripts that depend on it (autosave in the classic editor, the
-	 * login-expired dialog) are not printed on those screens either.
+	 * Queued scripts that depend on it (autosave in the classic editor, the
+	 * login-expired dialog) are dequeued as well, so nothing is left with a
+	 * missing dependency. Runs after scripts are enqueued and again right
+	 * before footer scripts are printed, to catch late enqueues.
 	 *
 	 * @return void
 	 */
@@ -73,8 +77,18 @@ final class Behaviour {
 		 */
 		$editor_pages = (array) apply_filters( 'wpct_heartbeat_editor_pages', Heartbeat::editor_pages() );
 
-		if ( Heartbeat::should_disable( $this->settings['heartbeat_location'], is_admin(), (string) $pagenow, $editor_pages ) ) {
-			wp_deregister_script( 'heartbeat' );
+		if ( ! Heartbeat::should_disable( $this->settings['heartbeat_location'], is_admin(), (string) $pagenow, $editor_pages ) ) {
+			return;
+		}
+
+		$scripts = wp_scripts();
+		$deps    = array();
+		foreach ( $scripts->registered as $handle => $dependency ) {
+			$deps[ $handle ] = (array) $dependency->deps;
+		}
+
+		foreach ( Heartbeat::handles_to_dequeue( $deps, (array) $scripts->queue ) as $handle ) {
+			wp_dequeue_script( $handle );
 		}
 	}
 

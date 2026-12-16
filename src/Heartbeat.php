@@ -63,4 +63,63 @@ final class Heartbeat {
 		}
 		return $settings;
 	}
+
+	/**
+	 * Queued handles that must be dequeued so the heartbeat script is not
+	 * printed: the target itself plus every queued handle that depends on it,
+	 * directly or through other handles.
+	 *
+	 * Dequeuing (instead of deregistering) avoids leaving enqueued scripts with
+	 * a missing dependency, which WordPress 6.9.1+ reports as a notice.
+	 *
+	 * @param array<string, string[]> $deps   Map of registered handle => dependency handles.
+	 * @param string[]                $queue  Queued handles.
+	 * @param string                  $target Handle to remove.
+	 * @return string[]
+	 */
+	public static function handles_to_dequeue( array $deps, array $queue, $target = 'heartbeat' ) {
+		$memo   = array();
+		$result = array();
+		foreach ( $queue as $handle ) {
+			if ( $handle === $target || self::depends_on( $deps, (string) $handle, $target, $memo, array() ) ) {
+				$result[] = (string) $handle;
+			}
+		}
+		if ( ! in_array( $target, $result, true ) ) {
+			$result[] = $target;
+		}
+		return $result;
+	}
+
+	/**
+	 * Whether $handle depends on $target anywhere in its dependency tree.
+	 *
+	 * @param array<string, string[]> $deps   Dependency map.
+	 * @param string                  $handle Handle to check.
+	 * @param string                  $target Target handle.
+	 * @param array<string, bool>     $memo   Results computed so far.
+	 * @param array<string, bool>     $stack  Handles on the current path (cycle guard).
+	 * @return bool
+	 */
+	private static function depends_on( array $deps, $handle, $target, array &$memo, array $stack ) {
+		if ( isset( $memo[ $handle ] ) ) {
+			return $memo[ $handle ];
+		}
+		if ( isset( $stack[ $handle ] ) || empty( $deps[ $handle ] ) ) {
+			return false;
+		}
+		$stack[ $handle ] = true;
+
+		$found = false;
+		foreach ( (array) $deps[ $handle ] as $dep ) {
+			$dep = (string) $dep;
+			if ( $dep === $target || self::depends_on( $deps, $dep, $target, $memo, $stack ) ) {
+				$found = true;
+				break;
+			}
+		}
+
+		$memo[ $handle ] = $found;
+		return $found;
+	}
 }
