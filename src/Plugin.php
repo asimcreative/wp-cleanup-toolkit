@@ -37,6 +37,7 @@ final class Plugin {
 		$settings = self::settings();
 
 		( new Head( $settings ) )->register();
+		( new Assets( $settings ) )->register();
 	}
 
 	/**
