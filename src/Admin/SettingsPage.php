@@ -7,6 +7,7 @@
 
 namespace AsimSaleem\CleanupToolkit\Admin;
 
+use AsimSaleem\CleanupToolkit\Plugin;
 use AsimSaleem\CleanupToolkit\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -298,17 +299,50 @@ final class SettingsPage {
 			return;
 		}
 
+		$tab  = $this->current_tab();
+		$base = admin_url( 'options-general.php?page=' . self::SLUG );
+
 		echo '<div class="wrap">';
 		printf( '<h1>%s</h1>', esc_html__( 'WP Cleanup Toolkit', 'wp-cleanup-toolkit' ) );
 
-		echo '<form action="options.php" method="post">';
-		settings_fields( self::GROUP );
-		do_settings_sections( self::SLUG );
-		submit_button();
-		echo '</form>';
+		echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr__( 'Secondary menu', 'wp-cleanup-toolkit' ) . '">';
+		foreach ( array(
+			'settings' => __( 'Settings', 'wp-cleanup-toolkit' ),
+			'status'   => __( 'Status', 'wp-cleanup-toolkit' ),
+		) as $slug => $label ) {
+			printf(
+				'<a href="%1$s" class="nav-tab%2$s"%3$s>%4$s</a>',
+				esc_url( add_query_arg( 'tab', $slug, $base ) ),
+				$slug === $tab ? ' nav-tab-active' : '',
+				$slug === $tab ? ' aria-current="page"' : '',
+				esc_html( $label )
+			);
+		}
+		echo '</nav>';
+
+		if ( 'status' === $tab ) {
+			( new StatusScreen( Plugin::settings() ) )->render();
+		} else {
+			echo '<form action="options.php" method="post">';
+			settings_fields( self::GROUP );
+			do_settings_sections( self::SLUG );
+			submit_button();
+			echo '</form>';
+		}
 
 		$this->render_footer();
 		echo '</div>';
+	}
+
+	/**
+	 * Current tab.
+	 *
+	 * @return string
+	 */
+	private function current_tab() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Tab navigation only, nothing is saved.
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'settings';
+		return in_array( $tab, array( 'settings', 'status' ), true ) ? $tab : 'settings';
 	}
 
 	/**
