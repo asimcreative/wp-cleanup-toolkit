@@ -7,6 +7,8 @@
 
 namespace AsimSaleem\CleanupToolkit;
 
+use AsimSaleem\CleanupToolkit\Admin\SettingsPage;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -39,6 +41,11 @@ final class Plugin {
 		( new Head( $settings ) )->register();
 		( new Assets( $settings ) )->register();
 		( new Behaviour( $settings ) )->register();
+
+		if ( is_admin() ) {
+			( new SettingsPage() )->register();
+			add_filter( 'plugin_action_links_' . plugin_basename( WPCT_FILE ), array( __CLASS__, 'action_links' ) );
+		}
 	}
 
 	/**
@@ -67,5 +74,23 @@ final class Plugin {
 	 */
 	public static function load_textdomain() {
 		load_plugin_textdomain( 'wp-cleanup-toolkit', false, dirname( plugin_basename( WPCT_FILE ) ) . '/languages' );
+	}
+
+	/**
+	 * Add a "Settings" link on the Plugins screen.
+	 *
+	 * @param array $links Links.
+	 * @return array
+	 */
+	public static function action_links( $links ) {
+		array_unshift(
+			$links,
+			sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( admin_url( 'options-general.php?page=' . SettingsPage::SLUG ) ),
+				esc_html__( 'Settings', 'wp-cleanup-toolkit' )
+			)
+		);
+		return $links;
 	}
 }
