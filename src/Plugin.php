@@ -38,6 +38,7 @@ final class Plugin {
 
 		( new Head( $settings ) )->register();
 		( new Assets( $settings ) )->register();
+		( new Behaviour( $settings ) )->register();
 	}
 
 	/**
