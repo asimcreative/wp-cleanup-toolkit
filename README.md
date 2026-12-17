@@ -8,6 +8,8 @@ Every cleanup is a toggle, and a status screen shows what is active.
 
 [![CI](https://github.com/asimcreative/wp-cleanup-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wp-cleanup-toolkit/actions/workflows/ci.yml) [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg)](https://wordpress.org/)
 
+![Settings, WP Cleanup Toolkit: head and header cleanups (emojis, oEmbed discovery, shortlink, REST API link, X-Pingback, RSD) each with an explanation](docs/screenshot-settings.png)
+
 Most performance checklists for WordPress start with the same dozen `functions.php` snippets. They get copied between sites, half of them target hooks that changed years ago, and nobody remembers which ones are active. This plugin keeps those snippets in one place, uses the hooks current WordPress actually fires, and leaves anything that can change how a page looks switched off until you opt in.
 
 ## Features
@@ -31,6 +33,12 @@ Most performance checklists for WordPress start with the same dozen `functions.p
 | Disable self-pingbacks | On | Removes links to your own site from the `pre_ping` list. Subdirectory installs only drop links inside the site path. |
 
 The **Status** tab lists every cleanup as Active, Check or Inactive and explains site-specific caveats, for example block CSS enabled on a block theme (where nothing is removed), an active block widget, or the `WP_POST_REVISIONS` value from `wp-config.php`.
+
+## Screenshots
+
+![WP Cleanup Toolkit Status tab listing each cleanup as Active or Inactive with details, "8 of 14 cleanups are active"](docs/screenshot-status.png)
+
+Screenshots are from a local test store (WordPress 7.2, WooCommerce 11.3) with sample products and a test order.
 
 ## Requirements
 
