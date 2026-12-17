@@ -1,11 +1,12 @@
-# WP Cleanup Toolkit
+# WP Cleanup Toolkit: remove WordPress bloat like emojis, oEmbed, jQuery Migrate and Heartbeat
 
-Switch off the WordPress output and background work your site does not need: emoji scripts, oEmbed discovery, jQuery Migrate, dashicons for visitors, head links, chatty Heartbeat requests, unlimited revisions and self-pingbacks. Every cleanup is a toggle, and a status screen shows what is active.
+WP Cleanup Toolkit is a free, open-source WordPress plugin for site owners that switches off the output and background work a site does not need: emoji scripts, oEmbed discovery, jQuery Migrate, dashicons for visitors, head links, chatty Heartbeat requests, unlimited revisions and self-pingbacks. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-[![CI](https://github.com/asimcreative/wp-cleanup-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wp-cleanup-toolkit/actions/workflows/ci.yml)
-[![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
-[![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
-[![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg)](https://wordpress.org/)
+Every cleanup is a toggle, and a status screen shows what is active.
+
+**Install:** download the [latest release](https://github.com/asimcreative/wp-cleanup-toolkit/releases/latest) zip and upload it under **Plugins → Add New → Upload Plugin**, or `git clone https://github.com/asimcreative/wp-cleanup-toolkit.git` into `wp-content/plugins`.
+
+[![CI](https://github.com/asimcreative/wp-cleanup-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wp-cleanup-toolkit/actions/workflows/ci.yml) [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg)](https://wordpress.org/)
 
 Most performance checklists for WordPress start with the same dozen `functions.php` snippets. They get copied between sites, half of them target hooks that changed years ago, and nobody remembers which ones are active. This plugin keeps those snippets in one place, uses the hooks current WordPress actually fires, and leaves anything that can change how a page looks switched off until you opt in.
 
@@ -95,26 +96,33 @@ add_filter( 'wpct_settings', function ( $settings ) {
 
 ## FAQ
 
-**Will disabling emojis remove emojis from my posts?**
+### Is WP Cleanup Toolkit free, and does it collect data?
+
+It is free and open source under GPL-2.0-or-later. It makes no external requests and has no tracking or telemetry.
+
+### Will disabling emojis remove emojis from my posts?
+
 No. Modern browsers and operating systems render emojis natively. The plugin only removes the script that swaps them for images on very old browsers.
 
-**Does "Remove REST API link" disable the REST API?**
+### Does "Remove REST API link" disable the REST API?
+
 No. The block editor, WooCommerce and other plugins keep using `/wp-json/`. Only the discovery tag and header go.
 
-**I enabled "Skip block CSS" and a page looks broken.**
+### Why does a page look broken after I enabled "Skip block CSS"?
+
 Something on that page renders blocks outside the post content (a shortcode, page builder or template). Either turn the option off or return `false` from `wpct_skip_block_css` for that page. On block themes the option does nothing by design.
 
-**Should I remove query strings?**
+### Should I remove query strings?
+
 Usually not. The `?ver=` value is how browsers know to fetch a fresh file after an update. The option exists for the rare proxy or audit tool that needs it, and it is off by default.
 
-**What happens to existing revisions when I set a limit?**
+### What happens to existing revisions when I set a limit?
+
 They stay until a post is updated. WordPress then trims that post's revisions to the limit. Setting the limit to 0 stops new revisions but does not delete old ones.
 
-**Why does the block editor still send Heartbeat requests every few seconds?**
-The block editor sets its own short interval to keep post locks fresh. "Editor only" keeps it there on purpose; "Disable everywhere" turns it off, along with post locking.
+### Why does the block editor still send Heartbeat requests every few seconds?
 
-**Does the plugin make external requests or collect data?**
-No. No external requests, no tracking, no telemetry.
+The block editor sets its own short interval to keep post locks fresh. "Editor only" keeps it there on purpose; "Disable everywhere" turns it off, along with post locking.
 
 ## Development
 
