@@ -48,25 +48,33 @@ No external requests, no tracking, no telemetry.
 
 == Frequently Asked Questions ==
 
+= Is WP Cleanup Toolkit free, and does it collect data? =
+
+It is free and open source under GPL-2.0-or-later. It makes no external requests and has no tracking or telemetry.
+
 = Will disabling emojis remove emojis from my posts? =
 
-No. Browsers render emojis natively. Only the fallback script for very old browsers is removed.
+No. Modern browsers and operating systems render emojis natively. The plugin only removes the script that swaps them for images on very old browsers.
 
-= Does removing the REST API link disable the REST API? =
+= Does "Remove REST API link" disable the REST API? =
 
-No. Only the discovery tag and header are removed.
+No. The block editor, WooCommerce and other plugins keep using /wp-json/. Only the discovery tag and header go.
 
-= A page looks broken after enabling "Skip block CSS". =
+= Why does a page look broken after I enabled "Skip block CSS"? =
 
-Something on that page renders blocks outside the post content. Turn the option off, or return false from the `wpct_skip_block_css` filter for that page.
+Something on that page renders blocks outside the post content (a shortcode, page builder or template). Either turn the option off or return false from wpct_skip_block_css for that page. On block themes the option does nothing by design.
 
 = Should I remove query strings? =
 
-Usually not. The version string makes browsers download fresh files after updates. The option is off by default.
+Usually not. The ?ver= value is how browsers know to fetch a fresh file after an update. The option exists for the rare proxy or audit tool that needs it, and it is off by default.
 
 = What happens to existing revisions when I set a limit? =
 
-They are trimmed to the limit the next time each post is updated. A limit of 0 stops new revisions but keeps existing ones.
+They stay until a post is updated. WordPress then trims that post's revisions to the limit. Setting the limit to 0 stops new revisions but does not delete old ones.
+
+= Why does the block editor still send Heartbeat requests every few seconds? =
+
+The block editor sets its own short interval to keep post locks fresh. "Editor only" keeps it there on purpose; "Disable everywhere" turns it off, along with post locking.
 
 == Changelog ==
 
