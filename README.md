@@ -2,10 +2,10 @@
 
 Switch off the WordPress output and background work your site does not need: emoji scripts, oEmbed discovery, jQuery Migrate, dashicons for visitors, head links, chatty Heartbeat requests, unlimited revisions and self-pingbacks. Every cleanup is a toggle, and a status screen shows what is active.
 
+[![CI](https://github.com/asimcreative/wp-cleanup-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wp-cleanup-toolkit/actions/workflows/ci.yml)
 [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
 [![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg)](https://wordpress.org/)
-[![Tests: PHPUnit](https://img.shields.io/badge/tests-PHPUnit-informational.svg)](tests/Unit)
 
 Most performance checklists for WordPress start with the same dozen `functions.php` snippets. They get copied between sites, half of them target hooks that changed years ago, and nobody remembers which ones are active. This plugin keeps those snippets in one place, uses the hooks current WordPress actually fires, and leaves anything that can change how a page looks switched off until you opt in.
 
