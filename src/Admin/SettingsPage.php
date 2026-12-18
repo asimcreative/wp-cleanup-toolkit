@@ -242,20 +242,27 @@ final class SettingsPage {
 		$id       = 'wpct_' . $key;
 		$name     = Settings::OPTION . '[' . $key . ']';
 		$value    = isset( $settings[ $key ] ) ? $settings[ $key ] : '';
+		$desc_id  = $id . '-description';
+		// Screen readers read the description when the control gets focus.
+		$describe = empty( $field['description'] ) ? '' : ' aria-describedby="' . esc_attr( $desc_id ) . '"';
 
 		switch ( $field['type'] ) {
 			case 'checkbox':
+				// The row heading is not a <label> for checkboxes, so name the
+				// control with a legend; otherwise every checkbox is just "Enabled".
 				printf(
-					'<label for="%1$s"><input type="checkbox" id="%1$s" name="%2$s" value="1" %3$s /> %4$s</label>',
+					'<fieldset><legend class="screen-reader-text"><span>%5$s</span></legend><label for="%1$s"><input type="checkbox" id="%1$s" name="%2$s" value="1"%6$s %3$s /> %4$s</label></fieldset>',
 					esc_attr( $id ),
 					esc_attr( $name ),
 					checked( (bool) $value, true, false ),
-					esc_html__( 'Enabled', 'wp-cleanup-toolkit' )
+					esc_html__( 'Enabled', 'wp-cleanup-toolkit' ),
+					esc_html( $field['label'] ),
+					$describe // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
 				);
 				break;
 
 			case 'select':
-				printf( '<select id="%1$s" name="%2$s">', esc_attr( $id ), esc_attr( $name ) );
+				printf( '<select id="%1$s" name="%2$s"%3$s>', esc_attr( $id ), esc_attr( $name ), $describe ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
 				foreach ( $field['options'] as $option_value => $label ) {
 					printf(
 						'<option value="%1$s" %2$s>%3$s</option>',
@@ -269,20 +276,22 @@ final class SettingsPage {
 
 			case 'number':
 				printf(
-					'<input type="number" class="small-text" id="%1$s" name="%2$s" value="%3$s" min="%4$d" max="%5$d" step="1" placeholder="%6$s" />',
+					'<input type="number" class="small-text" id="%1$s" name="%2$s" value="%3$s" min="%4$d" max="%5$d" step="1" placeholder="%6$s"%7$s />',
 					esc_attr( $id ),
 					esc_attr( $name ),
 					esc_attr( (int) $value < 0 ? '' : (string) $value ),
 					(int) $field['min'],
 					(int) $field['max'],
-					esc_attr__( 'Default', 'wp-cleanup-toolkit' )
+					esc_attr__( 'Default', 'wp-cleanup-toolkit' ),
+					$describe // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
 				);
 				break;
 		}
 
 		if ( ! empty( $field['description'] ) ) {
 			printf(
-				'<p class="description"%s>%s</p>',
+				'<p class="description" id="%s"%s>%s</p>',
+				esc_attr( $desc_id ),
 				empty( $field['warning'] ) ? '' : ' style="color:#b32d2e;"',
 				esc_html( $field['description'] )
 			);

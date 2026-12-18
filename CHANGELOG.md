@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Settings screen accessibility: each checkbox is now in a fieldset whose screen-reader legend names the setting (it was announced only as "Enabled"), and every control is linked to its description with `aria-describedby`.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
