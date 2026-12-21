@@ -3,7 +3,7 @@
  * Plugin Name:       WP Cleanup Toolkit
  * Plugin URI:        https://github.com/asimcreative/wp-cleanup-toolkit
  * Description:       Toggleable performance and bloat cleanups: emojis, oEmbed discovery, jQuery Migrate, dashicons for visitors, unused block CSS, head links, heartbeat, post revisions, self-pingbacks and more. Includes a status screen.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Muhammad Asim Saleem
@@ -22,7 +22,7 @@ if ( defined( 'WPCT_VERSION' ) ) {
 	return;
 }
 
-define( 'WPCT_VERSION', '1.0.0' );
+define( 'WPCT_VERSION', '1.0.1' );
 define( 'WPCT_FILE', __FILE__ );
 define( 'WPCT_DIR', __DIR__ . '/' );
 
