@@ -17,7 +17,7 @@ Most performance checklists for WordPress start with the same dozen `functions.p
 | Cleanup | Default | What it does |
 | --- | --- | --- |
 | Disable emojis | On | Removes the emoji detection script and inline styles on the front end, in embeds and in the dashboard, the `wpemoji` TinyMCE plugin and the emoji conversion in feeds and emails. Emojis still render with the visitor's system font. |
-| Disable oEmbed discovery | On | Removes the oEmbed discovery `<link>` tags and keeps `wp-embed.js` off the front end. Embedding YouTube, X and other providers in your own posts keeps working. |
+| Disable oEmbed discovery | On | Removes the oEmbed discovery `<link>` tags. Embeds in your own posts keep working, including posts from other WordPress sites: `wp-embed.js` still loads on the pages that embed one, and only there. |
 | Remove shortlink | On | Removes `<link rel="shortlink">` and the `Link: <...?p=123>; rel=shortlink` header. |
 | Remove REST API link | On | Removes the `api.w.org` discovery tag and `Link` header. The REST API itself stays on. |
 | Remove X-Pingback header | On | Unsets `X-Pingback` via the `wp_headers` filter. |

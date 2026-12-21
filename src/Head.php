@@ -45,12 +45,10 @@ final class Head {
 		if ( $this->settings['disable_oembed'] ) {
 			// Discovery links in <head>. The oEmbed REST endpoint keeps working,
 			// so other sites can still embed your posts if they know the URL.
+			// wp-embed.js stays: core loads it only on pages that embed a post
+			// from another WordPress site, and those embeds are hidden without it.
 			remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 			remove_action( 'wp_head', 'wp_oembed_add_discovery_links', 4 );
-			// Core only enqueues wp-embed.js while this action is hooked.
-			remove_action( 'wp_head', 'wp_oembed_add_host_js' );
-			add_action( 'wp_enqueue_scripts', array( $this, 'dequeue_embed_script' ), 100 );
-			add_action( 'wp_footer', array( $this, 'dequeue_embed_script' ), 1 );
 		}
 
 		if ( $this->settings['remove_shortlink'] ) {
@@ -125,15 +123,6 @@ final class Head {
 			return $plugins;
 		}
 		return array_values( array_diff( $plugins, array( 'wpemoji' ) ) );
-	}
-
-	/**
-	 * Make sure wp-embed.js is not printed on the front end.
-	 *
-	 * @return void
-	 */
-	public function dequeue_embed_script() {
-		wp_dequeue_script( 'wp-embed' );
 	}
 
 	/**

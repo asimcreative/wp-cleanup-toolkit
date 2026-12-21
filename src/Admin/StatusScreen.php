@@ -42,7 +42,7 @@ final class StatusScreen {
 
 		$simple = array(
 			'disable_emojis'         => array( __( 'Emojis disabled', 'wp-cleanup-toolkit' ), __( 'Emoji detection script and styles removed.', 'wp-cleanup-toolkit' ) ),
-			'disable_oembed'         => array( __( 'oEmbed discovery removed', 'wp-cleanup-toolkit' ), __( 'Discovery links and wp-embed.js removed. Embeds in your content still work.', 'wp-cleanup-toolkit' ) ),
+			'disable_oembed'         => array( __( 'oEmbed discovery removed', 'wp-cleanup-toolkit' ), __( 'Discovery links removed. Embeds in your content still work.', 'wp-cleanup-toolkit' ) ),
 			'remove_shortlink'       => array( __( 'Shortlink removed', 'wp-cleanup-toolkit' ), '' ),
 			'remove_rest_link'       => array( __( 'REST API link removed', 'wp-cleanup-toolkit' ), __( 'The REST API is still available at /wp-json/.', 'wp-cleanup-toolkit' ) ),
 			'remove_pingback_header' => array( __( 'X-Pingback header removed', 'wp-cleanup-toolkit' ), '' ),

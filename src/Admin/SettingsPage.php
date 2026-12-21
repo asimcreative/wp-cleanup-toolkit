@@ -106,7 +106,7 @@ final class SettingsPage {
 					'disable_oembed'         => array(
 						'type'        => 'checkbox',
 						'label'       => __( 'Disable oEmbed discovery', 'wp-cleanup-toolkit' ),
-						'description' => __( 'Removes the oEmbed discovery links and the wp-embed script. Embedding YouTube, X and other providers in your posts keeps working.', 'wp-cleanup-toolkit' ),
+						'description' => __( 'Removes the oEmbed discovery links. Embedding YouTube, X, other WordPress sites and more in your posts keeps working.', 'wp-cleanup-toolkit' ),
 					),
 					'remove_shortlink'       => array(
 						'type'        => 'checkbox',
