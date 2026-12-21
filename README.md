@@ -26,7 +26,7 @@ Most performance checklists for WordPress start with the same dozen `functions.p
 | Remove jQuery Migrate | Off | Drops `jquery-migrate` from the `jquery` alias on the front end. The handle stays registered, so code that depends on it explicitly still gets it. |
 | Dashicons for logged-in users only | On | Dequeues `dashicons.css` for visitors when the admin bar is not showing. Styles that depend on dashicons still pull it in. |
 | Skip block CSS on pages without blocks | Off (opt-in) | Classic themes only. On single posts and pages whose content has no blocks, and only when no block widget is active, dequeues `wp-block-library`, `wp-block-library-theme` and `classic-theme-styles`. |
-| Remove `?ver=` from asset URLs | Off (opt-in) | Strips the `ver` argument from front-end script and style URLs. Shown with a warning: it breaks cache busting after updates. |
+| Remove `?ver=` from asset URLs | Off (opt-in) | Strips the `ver` argument from front-end script, style and script module URLs. Shown with a warning: it breaks cache busting after updates. |
 | Heartbeat location | WordPress default | Disable on the front end, run only on the post editor, or disable everywhere. Queued scripts that depend on Heartbeat are dequeued with it, so nothing is left with a missing dependency. |
 | Heartbeat interval | WordPress default | 30, 45, 60, 90 or 120 seconds via `heartbeat_settings`. |
 | Post revisions to keep | WordPress default | Any number from 0 to 100 via `wp_revisions_to_keep`. Post types without revision support are left alone. |
@@ -86,7 +86,7 @@ Everything is stored in one option, `wpct_settings`, and edited under **Settings
 | `wpct_settings` | `array $settings` | Force settings from code (e.g. an mu-plugin). The result is sanitized again. |
 | `wpct_skip_block_css` | `bool $skip` | Keep block CSS on a page where a shortcode or builder renders blocks the plugin cannot see. |
 | `wpct_block_css_handles` | `string[] $handles` | Change which style handles are dequeued on pages without blocks. |
-| `wpct_query_string_exclude` | `string[] $handles` | Keep `?ver=` on specific script or style handles. |
+| `wpct_query_string_exclude` | `string[] $handles` | Keep `?ver=` on specific script or style handles, or script module ids such as `@wordpress/interactivity`. |
 | `wpct_heartbeat_editor_pages` | `string[] $pages` | Add admin files (default `post.php`, `post-new.php`) where "editor only" keeps Heartbeat running. |
 
 ```php
