@@ -54,6 +54,8 @@ final class Assets {
 		if ( $this->settings['remove_query_strings'] ) {
 			add_filter( 'script_loader_src', array( $this, 'strip_version' ), 20, 2 );
 			add_filter( 'style_loader_src', array( $this, 'strip_version' ), 20, 2 );
+			// Script modules (WordPress 6.5+): their tags, preloads and import map.
+			add_filter( 'script_module_loader_src', array( $this, 'strip_version' ), 20, 2 );
 		}
 	}
 
@@ -151,7 +153,7 @@ final class Assets {
 	 * Remove "ver" from front-end asset URLs.
 	 *
 	 * @param mixed  $src    Asset URL.
-	 * @param string $handle Asset handle.
+	 * @param string $handle Asset handle, or the id of a script module.
 	 * @return mixed
 	 */
 	public function strip_version( $src, $handle = '' ) {
@@ -162,7 +164,7 @@ final class Assets {
 		/**
 		 * Filter the handles whose version is kept.
 		 *
-		 * @param string[] $handles Script and style handles.
+		 * @param string[] $handles Script and style handles, and script module ids.
 		 */
 		$keep = (array) apply_filters( 'wpct_query_string_exclude', array() );
 		if ( in_array( $handle, $keep, true ) ) {
