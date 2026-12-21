@@ -17,7 +17,7 @@ WP Cleanup Toolkit replaces the usual pile of performance snippets in functions.
 = Cleanups =
 
 * **Disable emojis** (on): removes the emoji detection script and styles on the front end, in embeds and in the dashboard.
-* **Disable oEmbed discovery** (on): removes discovery links and wp-embed.js. Embeds in your content keep working.
+* **Disable oEmbed discovery** (on): removes discovery links. Embeds in your content keep working; wp-embed.js loads only on pages that embed a post from another WordPress site.
 * **Remove shortlink** (on), **REST API link** (on), **X-Pingback header** (on), **RSD link** (on).
 * **Remove RSS feed links** (off): feeds still work at /feed/.
 * **Remove jQuery Migrate** (off): front end only.

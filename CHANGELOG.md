@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format is b
 ### Fixed
 
 - Settings screen accessibility: each checkbox is now in a fieldset whose screen-reader legend names the setting (it was announced only as "Enabled"), and every control is linked to its description with `aria-describedby`.
+- "Disable oEmbed discovery" (on by default) no longer blocks `wp-embed.js`. WordPress shows an embedded post from another WordPress site as a hidden frame that this script reveals, so such embeds were reduced to a plain link. WordPress only loads the script on pages that need it, so other pages do not get heavier.
 
 ## [1.0.0] - 2026-12-16
 
