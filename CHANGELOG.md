@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- The Status tab showed "WP_POST_REVISIONS: -1." when `wp-config.php` sets the constant to -1. It now says revisions are unlimited, which is what WordPress does with a negative value.
+
 ## [1.0.1] - 2026-12-21
 
 ### Fixed

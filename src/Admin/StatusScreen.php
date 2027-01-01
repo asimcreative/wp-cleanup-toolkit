@@ -135,7 +135,8 @@ final class StatusScreen {
 		$label = __( 'Post revisions limited', 'wp-cleanup-toolkit' );
 
 		$constant = defined( 'WP_POST_REVISIONS' ) ? constant( 'WP_POST_REVISIONS' ) : true;
-		if ( true === $constant ) {
+		// Core keeps every revision for true and for any negative number.
+		if ( true === $constant || (int) $constant < 0 ) {
 			$core = __( 'WP_POST_REVISIONS: unlimited (default).', 'wp-cleanup-toolkit' );
 		} elseif ( false === $constant || 0 === (int) $constant ) {
 			$core = __( 'WP_POST_REVISIONS: revisions disabled.', 'wp-cleanup-toolkit' );
